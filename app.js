@@ -8,14 +8,22 @@
 
   const CATEGORIES = [
     { id: "All", label: "All Sports" },
-    { id: "Football", label: "Football" },
-    { id: "Basketball", label: "Basketball" },
     { id: "Cricket", label: "Cricket" },
-    { id: "Tennis", label: "Tennis" },
+    { id: "Football", label: "Football" },
     { id: "Badminton", label: "Badminton" },
-    { id: "Fitness", label: "Fitness & Gym" },
+    { id: "Basketball", label: "Basketball" },
+    { id: "Fitness", label: "Gym" },
+    { id: "Tennis", label: "Tennis" },
     { id: "Athletics", label: "Athletics" },
     { id: "Protective", label: "Protective Gear" },
+  ];
+
+  const HOME_FEATURED_CATEGORIES = [
+    { id: "Cricket", title: "Cricket", desc: "Bats, leather balls, pads & kit bags" },
+    { id: "Football", title: "Football", desc: "Match balls, training bibs & field gear" },
+    { id: "Badminton", title: "Badminton", desc: "Carbon rackets & feather shuttlecocks" },
+    { id: "Basketball", title: "Basketball", desc: "Composite balls, hoops & court gear" },
+    { id: "Fitness", title: "Gym", desc: "Dumbbells, bands & strength equipment" },
   ];
 
   const CATEGORY_ICONS = {
@@ -346,6 +354,7 @@
   const state = {
     items: loadJson(STORAGE_KEY, DEFAULT_ITEMS),
     history: loadJson(HISTORY_KEY, DEFAULT_HISTORY),
+    page: "home",
     search: "",
     category: "All",
     status: "all",
@@ -357,6 +366,23 @@
 
   // DOM References
   const el = {
+    brandHomeLink: document.getElementById("brandHomeLink"),
+    navHomeBtn: document.getElementById("navHomeBtn"),
+    navInventoryBtn: document.getElementById("navInventoryBtn"),
+    homeView: document.getElementById("homeView"),
+    inventoryView: document.getElementById("inventoryView"),
+    heroBrowseBtn: document.getElementById("heroBrowseBtn"),
+    heroAddBtn: document.getElementById("heroAddBtn"),
+    heroTotalSkus: document.getElementById("heroTotalSkus"),
+    heroTotalUnits: document.getElementById("heroTotalUnits"),
+    heroLowStock: document.getElementById("heroLowStock"),
+    heroOutStock: document.getElementById("heroOutStock"),
+    homeStatTiles: document.querySelectorAll("[data-home-status]"),
+    homeCategoryGrid: document.getElementById("homeCategoryGrid"),
+    homeOtherCategories: document.getElementById("homeOtherCategories"),
+    homeAlertsGrid: document.getElementById("homeAlertsGrid"),
+    viewAllCategoriesBtn: document.getElementById("viewAllCategoriesBtn"),
+    viewAlertsBtn: document.getElementById("viewAlertsBtn"),
     searchInput: document.getElementById("searchInput"),
     clearSearchBtn: document.getElementById("clearSearchBtn"),
     categoryTabs: document.getElementById("categoryTabs"),
@@ -806,7 +832,132 @@
       .join("");
   }
 
+  function setPage(page, options = {}) {
+    state.page = page === "inventory" ? "inventory" : "home";
+    if (options.category !== undefined) state.category = options.category;
+    if (options.status !== undefined) state.status = options.status;
+
+    const isHome = state.page === "home";
+    el.homeView.classList.toggle("hidden", !isHome);
+    el.inventoryView.classList.toggle("hidden", isHome);
+    el.navHomeBtn.classList.toggle("active", isHome);
+    el.navInventoryBtn.classList.toggle("active", !isHome);
+    el.navHomeBtn.setAttribute("aria-current", isHome ? "page" : "false");
+    el.navInventoryBtn.setAttribute("aria-current", !isHome ? "page" : "false");
+
+    renderAll();
+    if (options.scrollTop !== false) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function renderHome() {
+    const totalSkus = state.items.length;
+    const totalUnits = state.items.reduce((sum, i) => sum + Number(i.qty || 0), 0);
+    const lowItems = state.items.filter((i) => getStockStatus(i) === "low");
+    const outItems = state.items.filter((i) => getStockStatus(i) === "out");
+
+    el.heroTotalSkus.textContent = totalSkus.toLocaleString();
+    el.heroTotalUnits.textContent = totalUnits.toLocaleString();
+    el.heroLowStock.textContent = lowItems.length.toLocaleString();
+    el.heroOutStock.textContent = outItems.length.toLocaleString();
+
+    // 5 Featured Sport Category Cards
+    el.homeCategoryGrid.innerHTML = HOME_FEATURED_CATEGORIES.map((cat) => {
+      const catItems = state.items.filter((i) => i.category === cat.id);
+      const units = catItems.reduce((sum, i) => sum + Number(i.qty || 0), 0);
+      const alerts = catItems.filter((i) => getStockStatus(i) !== "in").length;
+      const outCount = catItems.filter((i) => getStockStatus(i) === "out").length;
+      const icon = CATEGORY_ICONS[cat.id] || CATEGORY_ICONS.All;
+
+      let chipHtml = `<span class="sport-alert-chip status-in">All stocked</span>`;
+      if (outCount > 0) {
+        chipHtml = `<span class="sport-alert-chip status-out">${outCount} out of stock</span>`;
+      } else if (alerts > 0) {
+        chipHtml = `<span class="sport-alert-chip status-low">${alerts} low stock</span>`;
+      }
+
+      return `
+        <button class="sport-card" type="button" data-open-category="${escapeHtml(cat.id)}">
+          <div class="sport-card-top">
+            <span class="sport-icon-box" aria-hidden="true">${icon}</span>
+            <span class="sport-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </span>
+          </div>
+          <div>
+            <h3 class="sport-card-title">${escapeHtml(cat.title)}</h3>
+            <p class="sport-card-desc">${escapeHtml(cat.desc)}</p>
+          </div>
+          ${chipHtml}
+          <div class="sport-card-metrics">
+            <div class="sport-units">${units}<span>units</span></div>
+            <span class="sport-skus">${catItems.length} SKU${catItems.length === 1 ? "" : "s"}</span>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    // Secondary categories strip
+    const featuredIds = new Set(HOME_FEATURED_CATEGORIES.map((c) => c.id));
+    const secondaryCats = CATEGORIES.filter((c) => c.id !== "All" && !featuredIds.has(c.id));
+    el.homeOtherCategories.innerHTML =
+      `<span>More categories:</span>` +
+      secondaryCats
+        .map((c) => {
+          const count = state.items.filter((i) => i.category === c.id).length;
+          const icon = CATEGORY_ICONS[c.id] || CATEGORY_ICONS.All;
+          return `
+            <button class="other-cat-chip" type="button" data-open-category="${escapeHtml(c.id)}">
+              ${icon}
+              <span>${escapeHtml(c.label)} (${count})</span>
+            </button>
+          `;
+        })
+        .join("");
+
+    // Alerts preview (out of stock first, then low stock)
+    const urgent = [...outItems, ...lowItems].slice(0, 4);
+    if (!urgent.length) {
+      el.homeAlertsGrid.innerHTML = `
+        <div class="alert-mini-card" style="grid-column: 1 / -1; text-align: center; padding: 26px;">
+          <p class="alert-mini-title" style="color: #4ade80;">All equipment is healthy and stocked!</p>
+          <span class="alert-mini-meta">No low-stock or out-of-stock alerts right now.</span>
+        </div>
+      `;
+    } else {
+      el.homeAlertsGrid.innerHTML = urgent
+        .map((item) => {
+          const status = getStockStatus(item);
+          const meta = getStatusMeta(status);
+          return `
+            <div class="alert-mini-card alert-mini-${status}">
+              <div class="card-head">
+                <span class="sku-tag">${escapeHtml(getCategoryLabel(item.category))}</span>
+                <span class="status-badge ${meta.badge}">${meta.label}</span>
+              </div>
+              <div>
+                <h3 class="alert-mini-title">${escapeHtml(item.name)}</h3>
+                <div class="alert-mini-meta">${escapeHtml(item.location)}</div>
+              </div>
+              <div class="alert-mini-foot">
+                <span class="alert-qty-text">${item.qty} <span style="font-size:0.74rem;font-weight:500;color:var(--text-muted);">/ min ${item.min}</span></span>
+                <div class="card-action-btns">
+                  <button class="mini-btn" type="button" data-action="inc" data-id="${escapeHtml(item.id)}" title="Add 1 unit">+1</button>
+                  <button class="mini-btn mini-btn-accent" type="button" data-action="inspect" data-id="${escapeHtml(item.id)}">Check</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+  }
+
   function renderAll() {
+    renderHome();
     renderKPIs();
     renderCategoryTabs();
     renderInventory();
@@ -1096,9 +1247,39 @@
 
   // Event Wiring
   function bindEvents() {
+    // Navigation between Home and Inventory
+    el.brandHomeLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      setPage("home");
+    });
+    el.navHomeBtn.addEventListener("click", () => setPage("home"));
+    el.navInventoryBtn.addEventListener("click", () => setPage("inventory"));
+    el.heroBrowseBtn.addEventListener("click", () => setPage("inventory", { category: "All", status: "all" }));
+    el.heroAddBtn.addEventListener("click", openAddModal);
+    el.viewAllCategoriesBtn.addEventListener("click", () => setPage("inventory", { category: "All", status: "all" }));
+    el.viewAlertsBtn.addEventListener("click", () => setPage("inventory", { category: "All", status: "low" }));
+
+    el.homeStatTiles.forEach((tile) => {
+      tile.addEventListener("click", () => {
+        setPage("inventory", { category: "All", status: tile.dataset.homeStatus });
+      });
+    });
+
+    const handleOpenCategory = (e) => {
+      const btn = e.target.closest("[data-open-category]");
+      if (!btn) return;
+      setPage("inventory", { category: btn.dataset.openCategory, status: "all" });
+    };
+    el.homeCategoryGrid.addEventListener("click", handleOpenCategory);
+    el.homeOtherCategories.addEventListener("click", handleOpenCategory);
+
     el.searchInput.addEventListener("input", () => {
       state.search = el.searchInput.value;
-      renderInventory();
+      if (state.page === "home" && state.search.trim().length > 0) {
+        setPage("inventory", { category: "All", status: "all", scrollTop: false });
+      } else {
+        renderInventory();
+      }
     });
 
     el.clearSearchBtn.addEventListener("click", () => {
@@ -1183,6 +1364,7 @@
 
     el.inventoryGrid.addEventListener("click", handleInventoryClick);
     el.inventoryTableBody.addEventListener("click", handleInventoryClick);
+    el.homeAlertsGrid.addEventListener("click", handleInventoryClick);
 
     // Filter resets
     el.resetFiltersBtn.addEventListener("click", resetFilters);

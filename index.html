@@ -17,7 +17,7 @@
     <!-- Top Header -->
     <header class="topbar">
       <div class="topbar-inner">
-        <a class="brand" href="#top" aria-label="Gearora Home">
+        <a class="brand" href="#home" id="brandHomeLink" aria-label="Gearora Home">
           <div class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
               <rect width="40" height="40" rx="11" fill="url(#gearora-grad)" />
@@ -43,6 +43,11 @@
             <span class="brand-tagline">Sports Equipment Stock Checker</span>
           </div>
         </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <button id="navHomeBtn" class="nav-pill active" type="button" data-page="home">Home</button>
+          <button id="navInventoryBtn" class="nav-pill" type="button" data-page="inventory">Inventory</button>
+        </nav>
 
         <div class="search-wrap" role="search">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -83,6 +88,88 @@
     </header>
 
     <main id="top" class="main-content">
+      <!-- ==================== HOME VIEW ==================== -->
+      <div id="homeView" class="home-view">
+        <!-- Hero Banner -->
+        <section class="hero-card" aria-label="Welcome to Gearora">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Live Sports Equipment Stock Checker
+            </span>
+            <h1 class="hero-title">
+              Track every piece of <span>sports gear</span> in real time.
+            </h1>
+            <p class="hero-desc">
+              Instantly check stock availability across Cricket, Football, Badminton, Basketball, and Gym equipment — spot shortages early and restock in one click.
+            </p>
+            <div class="hero-actions">
+              <button id="heroBrowseBtn" class="btn btn-primary btn-lg" type="button">
+                <span>Browse All Stock</span>
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+              <button id="heroAddBtn" class="btn btn-ghost btn-lg" type="button">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span>Add Equipment</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-stats-panel" aria-label="Quick stock snapshot">
+            <button class="hero-stat-tile" type="button" data-home-status="all">
+              <span class="hero-stat-label">Tracked SKUs</span>
+              <strong class="hero-stat-val" id="heroTotalSkus">0</strong>
+            </button>
+            <button class="hero-stat-tile" type="button" data-home-status="in">
+              <span class="hero-stat-label">Units in Stock</span>
+              <strong class="hero-stat-val hero-val-green" id="heroTotalUnits">0</strong>
+            </button>
+            <button class="hero-stat-tile" type="button" data-home-status="low">
+              <span class="hero-stat-label">Low Stock</span>
+              <strong class="hero-stat-val hero-val-orange" id="heroLowStock">0</strong>
+            </button>
+            <button class="hero-stat-tile" type="button" data-home-status="out">
+              <span class="hero-stat-label">Out of Stock</span>
+              <strong class="hero-stat-val hero-val-red" id="heroOutStock">0</strong>
+            </button>
+          </div>
+        </section>
+
+        <!-- Featured 5 Categories -->
+        <section class="home-section" aria-labelledby="homeCategoriesHeading">
+          <div class="section-head">
+            <div>
+              <h2 id="homeCategoriesHeading">Shop & Check by Sport Category</h2>
+              <p class="section-sub">Select a category to inspect live quantities, rack locations, and restock levels.</p>
+            </div>
+            <button id="viewAllCategoriesBtn" class="link-btn" type="button">View all inventory →</button>
+          </div>
+
+          <div id="homeCategoryGrid" class="home-category-grid"></div>
+
+          <div id="homeOtherCategories" class="other-cats-row"></div>
+        </section>
+
+        <!-- Attention / Restock Preview -->
+        <section class="home-section" aria-labelledby="homeAlertsHeading">
+          <div class="section-head">
+            <div>
+              <h2 id="homeAlertsHeading">Needs Attention</h2>
+              <p class="section-sub">Equipment currently running low or out of stock.</p>
+            </div>
+            <button id="viewAlertsBtn" class="link-btn" type="button">View all alerts →</button>
+          </div>
+
+          <div id="homeAlertsGrid" class="home-alerts-grid"></div>
+        </section>
+      </div>
+
+      <!-- ==================== INVENTORY VIEW ==================== -->
+      <div id="inventoryView" class="inventory-view hidden">
       <!-- KPI Summary Strip -->
       <section class="kpi-grid" aria-label="Inventory summary">
         <button class="kpi-card" type="button" data-status-filter="all">
@@ -230,6 +317,7 @@
           <button id="emptyResetBtn" class="btn btn-primary" type="button">Show All Equipment</button>
         </div>
       </section>
+      </div>
 
       <!-- Footer -->
       <footer class="app-footer">
