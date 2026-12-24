@@ -539,6 +539,21 @@ button {
   font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: -0.015em;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.section-count-pill {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--orange-bright);
+  background: var(--orange-soft);
+  border: 1px solid var(--border-orange);
+  padding: 3px 10px;
+  border-radius: 999px;
 }
 
 .section-sub {
@@ -1105,20 +1120,138 @@ button {
 /* ---------- Inventory Cards Grid ---------- */
 .inventory-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
 .gear-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   background: linear-gradient(165deg, #122647 0%, #0d1b34 100%);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 18px;
+  padding: 0 0 16px;
   box-shadow: var(--shadow-card);
+  overflow: hidden;
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gear-card > :not(.card-photo-btn) {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+
+.card-photo-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #081428;
+  overflow: hidden;
+  text-align: left;
+}
+
+.card-photo-btn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.28s ease;
+}
+
+.gear-card:hover .card-photo-btn svg {
+  transform: scale(1.04);
+}
+
+.photo-status-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(2, 7, 18, 0.45);
+}
+
+.photo-cat-overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(8, 17, 32, 0.72) !important;
+  border-color: rgba(130, 170, 235, 0.26) !important;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-price {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--orange-bright);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.card-price-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.tbl-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tbl-thumb {
+  width: 60px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  background: #081428;
+}
+
+.tbl-thumb svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tbl-price {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--orange-bright);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.drawer-photo-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #081428;
+  flex-shrink: 0;
+}
+
+.drawer-photo-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .gear-card:hover {
@@ -2055,6 +2188,12 @@ button {
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1240px) {
+  .inventory-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1180px) {
   .home-category-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

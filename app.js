@@ -3,8 +3,8 @@
    ============================================================ */
 
 (() => {
-  const STORAGE_KEY = "gearora_inventory_v1";
-  const HISTORY_KEY = "gearora_history_v1";
+  const STORAGE_KEY = "gearora_inventory_v2";
+  const HISTORY_KEY = "gearora_history_v2";
 
   const CATEGORIES = [
     { id: "All", label: "All Sports" },
@@ -43,83 +43,9 @@
   }
 
   const DEFAULT_ITEMS = [
+    // Cricket (4)
     {
       id: "eq-01",
-      name: "Match Football (Size 5)",
-      sku: "FB-PRO-05",
-      brand: "Nike",
-      category: "Football",
-      qty: 24,
-      min: 8,
-      max: 30,
-      location: "Main Store • Rack A-1",
-      condition: "New",
-      price: 38.0,
-      notes: "FIFA quality match balls. Keep inflated at 8–10 PSI.",
-      updatedAt: hoursAgo(2),
-    },
-    {
-      id: "eq-02",
-      name: "Training Bibs Set (12-Pack)",
-      sku: "FB-BIB-12",
-      brand: "Adidas",
-      category: "Football",
-      qty: 4,
-      min: 6,
-      max: 16,
-      location: "Main Store • Bin A-4",
-      condition: "Good",
-      price: 26.5,
-      notes: "Mixed neon orange and navy blue mesh vests.",
-      updatedAt: hoursAgo(9),
-    },
-    {
-      id: "eq-03",
-      name: "Agility Cones (Set of 50)",
-      sku: "AT-CON-50",
-      brand: "Puma",
-      category: "Athletics",
-      qty: 12,
-      min: 5,
-      max: 18,
-      location: "Track Shed • Shelf T-2",
-      condition: "Good",
-      price: 19.0,
-      notes: "Includes metal carry strap.",
-      updatedAt: hoursAgo(14),
-    },
-    {
-      id: "eq-04",
-      name: "Indoor Composite Basketball",
-      sku: "BB-IND-07",
-      brand: "Wilson",
-      category: "Basketball",
-      qty: 15,
-      min: 6,
-      max: 20,
-      location: "Court Locker • Rack B-1",
-      condition: "New",
-      price: 54.0,
-      notes: "Official Size 7 microfiber composite for wooden courts.",
-      updatedAt: hoursAgo(4),
-    },
-    {
-      id: "eq-05",
-      name: "Breakaway Basketball Rim",
-      sku: "BB-RIM-01",
-      brand: "Spalding",
-      category: "Basketball",
-      qty: 0,
-      min: 2,
-      max: 6,
-      location: "Court Locker • Cage B-3",
-      condition: "Maintenance",
-      price: 112.0,
-      notes: "Awaiting replacement shipment for outdoor court 2.",
-      updatedAt: hoursAgo(1),
-    },
-    {
-      id: "eq-06",
       name: "English Willow Cricket Bat",
       sku: "CR-BAT-EW",
       brand: "SG",
@@ -128,13 +54,13 @@
       min: 4,
       max: 12,
       location: "Pavilion • Rack C-2",
-      condition: "Good",
+      condition: "New",
       price: 145.0,
       notes: "Senior short-handle bats; oiled and knocked in.",
-      updatedAt: hoursAgo(18),
+      updatedAt: hoursAgo(2),
     },
     {
-      id: "eq-07",
+      id: "eq-02",
       name: "Leather Cricket Match Ball",
       sku: "CR-BAL-RD",
       brand: "Kookaburra",
@@ -149,52 +75,84 @@
       updatedAt: hoursAgo(5),
     },
     {
-      id: "eq-08",
-      name: "Batting Gloves (Adult Pair)",
-      sku: "CR-GLV-AD",
-      brand: "Gray-Nicolls",
-      category: "Protective",
+      id: "eq-03",
+      name: "Cricket Batting Pads (Pair)",
+      sku: "CR-PAD-PR",
+      brand: "SS",
+      category: "Cricket",
       qty: 9,
-      min: 5,
-      max: 16,
-      location: "Pavilion • Bin C-5",
-      condition: "Good",
-      price: 42.0,
-      notes: "High-density foam split-finger design.",
-      updatedAt: hoursAgo(27),
-    },
-    {
-      id: "eq-09",
-      name: "Graphite Tennis Racket (290g)",
-      sku: "TN-RKT-290",
-      brand: "Babolat",
-      category: "Tennis",
-      qty: 11,
       min: 4,
       max: 16,
-      location: "Racket Room • Wall D-1",
+      location: "Pavilion • Shelf C-4",
       condition: "Good",
-      price: 168.0,
-      notes: "Strung at 54 lbs. Check overgrip wear before tournaments.",
-      updatedAt: hoursAgo(11),
+      price: 68.0,
+      notes: "Lightweight molded leg guards with breathable knee roll.",
+      updatedAt: hoursAgo(10),
     },
     {
-      id: "eq-10",
-      name: "Pressurized Tennis Balls (Can)",
-      sku: "TN-BAL-03",
-      brand: "Penn",
-      category: "Tennis",
-      qty: 3,
+      id: "eq-04",
+      name: "Cricket Stumps & Bails Set",
+      sku: "CR-STM-WD",
+      brand: "Gray-Nicolls",
+      category: "Cricket",
+      qty: 2,
+      min: 5,
+      max: 12,
+      location: "Pavilion • Bin C-3",
+      condition: "Good",
+      price: 39.0,
+      notes: "Ash wood full-size stumps with matching orange bails.",
+      updatedAt: hoursAgo(7),
+    },
+    // Football (3)
+    {
+      id: "eq-05",
+      name: "Match Football (Size 5)",
+      sku: "FB-PRO-05",
+      brand: "Nike",
+      category: "Football",
+      qty: 24,
       min: 8,
       max: 30,
-      location: "Racket Room • Shelf D-3",
+      location: "Main Store • Rack A-1",
       condition: "New",
-      price: 6.5,
-      notes: "Extra-duty felt cans (3 balls each). Reorder before weekend league.",
-      updatedAt: hoursAgo(3),
+      price: 38.0,
+      notes: "FIFA quality match balls. Keep inflated at 8–10 PSI.",
+      updatedAt: hoursAgo(1.5),
     },
     {
-      id: "eq-11",
+      id: "eq-06",
+      name: "Training Bibs Set (12-Pack)",
+      sku: "FB-BIB-12",
+      brand: "Adidas",
+      category: "Football",
+      qty: 4,
+      min: 6,
+      max: 16,
+      location: "Main Store • Bin A-4",
+      condition: "Good",
+      price: 26.5,
+      notes: "Mixed neon orange and navy blue breathable mesh vests.",
+      updatedAt: hoursAgo(9),
+    },
+    {
+      id: "eq-07",
+      name: "Pro Goalkeeper Gloves",
+      sku: "FB-GKG-09",
+      brand: "Puma",
+      category: "Football",
+      qty: 7,
+      min: 4,
+      max: 14,
+      location: "Main Store • Shelf A-3",
+      condition: "New",
+      price: 52.0,
+      notes: "4mm latex grip palm with wrist strap support.",
+      updatedAt: hoursAgo(13),
+    },
+    // Badminton (3)
+    {
+      id: "eq-08",
       name: "Carbon Badminton Racket",
       sku: "BD-RKT-CB",
       brand: "Yonex",
@@ -209,7 +167,7 @@
       updatedAt: hoursAgo(8),
     },
     {
-      id: "eq-12",
+      id: "eq-09",
       name: "Feather Shuttlecocks (Tube/12)",
       sku: "BD-SHT-12",
       brand: "Yonex",
@@ -224,9 +182,71 @@
       updatedAt: hoursAgo(0.5),
     },
     {
+      id: "eq-10",
+      name: "Badminton Net (Tournament)",
+      sku: "BD-NET-TR",
+      brand: "Li-Ning",
+      category: "Badminton",
+      qty: 5,
+      min: 3,
+      max: 10,
+      location: "Indoor Hall • Locker E-3",
+      condition: "Good",
+      price: 34.0,
+      notes: "Official 20ft nylon mesh net with steel top cable.",
+      updatedAt: hoursAgo(19),
+    },
+    // Basketball (3)
+    {
+      id: "eq-11",
+      name: "Indoor Composite Basketball",
+      sku: "BB-IND-07",
+      brand: "Wilson",
+      category: "Basketball",
+      qty: 15,
+      min: 6,
+      max: 20,
+      location: "Court Locker • Rack B-1",
+      condition: "New",
+      price: 54.0,
+      notes: "Official Size 7 microfiber composite for wooden courts.",
+      updatedAt: hoursAgo(4),
+    },
+    {
+      id: "eq-12",
+      name: "Breakaway Basketball Rim",
+      sku: "BB-RIM-01",
+      brand: "Spalding",
+      category: "Basketball",
+      qty: 0,
+      min: 2,
+      max: 6,
+      location: "Court Locker • Cage B-3",
+      condition: "Maintenance",
+      price: 112.0,
+      notes: "Awaiting replacement shipment for outdoor court 2.",
+      updatedAt: hoursAgo(1),
+    },
+    {
       id: "eq-13",
+      name: "Basketball Air Pump Kit",
+      sku: "BB-PMP-02",
+      brand: "Molten",
+      category: "Basketball",
+      qty: 11,
+      min: 4,
+      max: 18,
+      location: "Court Locker • Drawer B-2",
+      condition: "Good",
+      price: 16.5,
+      notes: "Dual-action hand pump with pressure gauge & 3 steel needles.",
+      updatedAt: hoursAgo(22),
+    },
+    // Gym (3)
+    {
+      id: "eq-14",
       name: "Hex Rubber Dumbbell (10 kg)",
-      sku: "FG-DMB-10",
+      sku: "GY-DMB-10",
       brand: "Rogue",
       category: "Fitness",
       qty: 16,
@@ -235,13 +255,13 @@
       location: "Gym Zone • Rack F-2",
       condition: "Good",
       price: 34.0,
-      notes: "Knurled chrome handle, rubber-coated heads.",
-      updatedAt: hoursAgo(32),
+      notes: "Knurled chrome handle with anti-roll rubber-coated heads.",
+      updatedAt: hoursAgo(26),
     },
     {
-      id: "eq-14",
+      id: "eq-15",
       name: "Heavy Resistance Bands Kit",
-      sku: "FG-RSB-05",
+      sku: "GY-RSB-05",
       brand: "Theraband",
       category: "Fitness",
       qty: 19,
@@ -250,56 +270,74 @@
       location: "Gym Zone • Drawer F-4",
       condition: "New",
       price: 24.0,
-      notes: "5-level loop set for warmup and mobility.",
-      updatedAt: hoursAgo(20),
-    },
-    {
-      id: "eq-15",
-      name: "Relay Baton Set (Aluminum)",
-      sku: "AT-BTN-04",
-      brand: "Gill",
-      category: "Athletics",
-      qty: 3,
-      min: 4,
-      max: 12,
-      location: "Track Shed • Box T-1",
-      condition: "Good",
-      price: 18.0,
-      notes: "Anodized orange, blue, silver, and gold.",
-      updatedAt: hoursAgo(40),
+      notes: "5-level loop set for warmup, strength, and mobility.",
+      updatedAt: hoursAgo(16),
     },
     {
       id: "eq-16",
-      name: "Adjustable Hurdle (Set of 6)",
-      sku: "AT-HRD-06",
-      brand: "SKLZ",
-      category: "Athletics",
-      qty: 8,
-      min: 3,
-      max: 12,
-      location: "Track Shed • Rack T-4",
-      condition: "Fair",
-      price: 89.0,
-      notes: "Heights adjustable from 6\" to 12\" for sprint drills.",
-      updatedAt: hoursAgo(50),
+      name: "Kettlebell Cast Iron (16 kg)",
+      sku: "GY-KTB-16",
+      brand: "Bowflex",
+      category: "Fitness",
+      qty: 3,
+      min: 5,
+      max: 14,
+      location: "Gym Zone • Rack F-1",
+      condition: "Good",
+      price: 58.0,
+      notes: "Powder-coated flat base kettlebell for conditioning drills.",
+      updatedAt: hoursAgo(11),
     },
+    // Tennis (2)
     {
       id: "eq-17",
-      name: "Goalkeeper / Shin Guard Pair",
-      sku: "PG-SHN-PR",
-      brand: "Nike",
-      category: "Protective",
-      qty: 22,
-      min: 8,
-      max: 30,
-      location: "Main Store • Bin P-2",
-      condition: "New",
-      price: 21.0,
-      notes: "Assorted S, M, L sizes with compression sleeves.",
-      updatedAt: hoursAgo(12),
+      name: "Graphite Tennis Racket (290g)",
+      sku: "TN-RKT-290",
+      brand: "Babolat",
+      category: "Tennis",
+      qty: 11,
+      min: 4,
+      max: 16,
+      location: "Racket Room • Wall D-1",
+      condition: "Good",
+      price: 168.0,
+      notes: "Strung at 54 lbs. Check overgrip wear before tournaments.",
+      updatedAt: hoursAgo(15),
     },
     {
       id: "eq-18",
+      name: "Pressurized Tennis Balls (Can)",
+      sku: "TN-BAL-03",
+      brand: "Penn",
+      category: "Tennis",
+      qty: 3,
+      min: 8,
+      max: 30,
+      location: "Racket Room • Shelf D-3",
+      condition: "New",
+      price: 6.5,
+      notes: "Extra-duty felt cans (3 balls each). Reorder before league.",
+      updatedAt: hoursAgo(3),
+    },
+    // Athletics (1)
+    {
+      id: "eq-19",
+      name: "Agility Cones (Set of 50)",
+      sku: "AT-CON-50",
+      brand: "Puma",
+      category: "Athletics",
+      qty: 12,
+      min: 5,
+      max: 18,
+      location: "Track Shed • Shelf T-2",
+      condition: "Good",
+      price: 19.0,
+      notes: "High-visibility orange & blue saucer cones with carry strap.",
+      updatedAt: hoursAgo(14),
+    },
+    // Protective Gear (1)
+    {
+      id: "eq-20",
       name: "Multi-Sport Safety Helmet",
       sku: "PG-HLM-MS",
       brand: "Giro",
@@ -318,7 +356,7 @@
   const DEFAULT_HISTORY = [
     {
       id: "h-1",
-      itemId: "eq-12",
+      itemId: "eq-09",
       itemName: "Feather Shuttlecocks (Tube/12)",
       message: "Checked out 4 tubes for finals",
       delta: -4,
@@ -326,7 +364,7 @@
     },
     {
       id: "h-2",
-      itemId: "eq-05",
+      itemId: "eq-12",
       itemName: "Breakaway Basketball Rim",
       message: "Marked damaged during court check",
       delta: -1,
@@ -334,15 +372,15 @@
     },
     {
       id: "h-3",
-      itemId: "eq-01",
+      itemId: "eq-05",
       itemName: "Match Football (Size 5)",
       message: "Restocked shipment batch #412",
       delta: 6,
-      timestamp: hoursAgo(2),
+      timestamp: hoursAgo(1.5),
     },
     {
       id: "h-4",
-      itemId: "eq-10",
+      itemId: "eq-18",
       itemName: "Pressurized Tennis Balls (Can)",
       message: "Issued to afternoon clinic",
       delta: -5,
@@ -380,6 +418,9 @@
     homeStatTiles: document.querySelectorAll("[data-home-status]"),
     homeCategoryGrid: document.getElementById("homeCategoryGrid"),
     homeOtherCategories: document.getElementById("homeOtherCategories"),
+    homeCatalogCount: document.getElementById("homeCatalogCount"),
+    homeCatalogGrid: document.getElementById("homeCatalogGrid"),
+    homeOpenInventoryBtn: document.getElementById("homeOpenInventoryBtn"),
     homeAlertsGrid: document.getElementById("homeAlertsGrid"),
     viewAllCategoriesBtn: document.getElementById("viewAllCategoriesBtn"),
     viewAlertsBtn: document.getElementById("viewAlertsBtn"),
@@ -436,6 +477,7 @@
     closeDrawerBtn: document.getElementById("closeDrawerBtn"),
     drawerCategoryBadge: document.getElementById("drawerCategoryBadge"),
     drawerStatusBadge: document.getElementById("drawerStatusBadge"),
+    drawerPhotoWrap: document.getElementById("drawerPhotoWrap"),
     drawerItemName: document.getElementById("drawerItemName"),
     drawerMeta: document.getElementById("drawerMeta"),
     drawerQty: document.getElementById("drawerQty"),
@@ -553,6 +595,10 @@
 
     filtered.sort((a, b) => {
       switch (state.sort) {
+        case "price-asc":
+          return (Number(a.price) || 0) - (Number(b.price) || 0) || a.name.localeCompare(b.name);
+        case "price-desc":
+          return (Number(b.price) || 0) - (Number(a.price) || 0) || a.name.localeCompare(b.name);
         case "qty-asc":
           return a.qty - b.qty || a.name.localeCompare(b.name);
         case "qty-desc":
@@ -701,16 +747,19 @@
     const maxCap = Math.max(1, Number(item.max) || Math.max(item.min * 2, item.qty, 10));
     const pct = Math.min(100, Math.round((item.qty / maxCap) * 100));
     const icon = CATEGORY_ICONS[item.category] || CATEGORY_ICONS.All;
+    const photoHtml = window.GearoraPhotos ? window.GearoraPhotos.getPhotoHtml(item) : "";
+    const priceText = formatPrice(item.price);
 
     return `
       <article class="gear-card gear-card-${status}" data-id="${escapeHtml(item.id)}">
-        <div class="card-head">
-          <span class="cat-badge">
+        <button class="card-photo-btn" type="button" data-action="inspect" data-id="${escapeHtml(item.id)}" aria-label="View details for ${escapeHtml(item.name)}">
+          ${photoHtml}
+          <span class="cat-badge photo-cat-overlay">
             ${icon}
             <span>${escapeHtml(getCategoryLabel(item.category))}</span>
           </span>
-          <span class="status-badge ${meta.badge}">${meta.label}</span>
-        </div>
+          <span class="status-badge photo-status-overlay ${meta.badge}">${meta.label}</span>
+        </button>
 
         <button class="card-title-btn" type="button" data-action="inspect" data-id="${escapeHtml(item.id)}">
           <h3 class="card-title">${escapeHtml(item.name)}</h3>
@@ -720,22 +769,16 @@
           </div>
         </button>
 
-        <div class="card-info-row">
-          <span class="location-chip" title="${escapeHtml(item.location)}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            ${escapeHtml(item.location)}
-          </span>
-          <span class="condition-pill">${escapeHtml(item.condition || "Good")}</span>
+        <div class="price-row">
+          <span class="card-price">${priceText}</span>
+          <span class="card-price-label">per unit</span>
         </div>
 
         <div class="stock-meter-box">
           <div class="stock-numbers">
             <div class="qty-display">
               <span class="qty-num">${item.qty}</span>
-              <span class="qty-unit">in stock</span>
+              <span class="qty-unit">available</span>
             </div>
             <span class="qty-target">Min ${item.min} / Max ${maxCap}</span>
           </div>
@@ -778,19 +821,23 @@
     const status = getStockStatus(item);
     const meta = getStatusMeta(status);
     const icon = CATEGORY_ICONS[item.category] || CATEGORY_ICONS.All;
+    const photoHtml = window.GearoraPhotos ? window.GearoraPhotos.getPhotoHtml(item) : "";
 
     return `
       <tr data-id="${escapeHtml(item.id)}">
         <td>
-          <button class="tbl-item-btn" type="button" data-action="inspect" data-id="${escapeHtml(item.id)}">
-            <span class="tbl-item-name">${escapeHtml(item.name)}</span>
-            <span class="tbl-item-sub">${escapeHtml(item.sku)}${item.brand ? ` • ${escapeHtml(item.brand)}` : ""}</span>
-          </button>
+          <div class="tbl-product-cell">
+            <div class="tbl-thumb" aria-hidden="true">${photoHtml}</div>
+            <button class="tbl-item-btn" type="button" data-action="inspect" data-id="${escapeHtml(item.id)}">
+              <span class="tbl-item-name">${escapeHtml(item.name)}</span>
+              <span class="tbl-item-sub">${escapeHtml(item.sku)}${item.brand ? ` • ${escapeHtml(item.brand)}` : ""}</span>
+            </button>
+          </div>
         </td>
         <td>
           <span class="cat-badge">${icon}<span>${escapeHtml(getCategoryLabel(item.category))}</span></span>
         </td>
-        <td>${escapeHtml(item.location)}</td>
+        <td class="tbl-price">${formatPrice(item.price)}</td>
         <td><span class="status-badge ${meta.badge}">${meta.label}</span></td>
         <td>
           <div class="tbl-qty-wrap">
@@ -799,7 +846,7 @@
             <button class="step-btn plus" type="button" data-action="inc" data-id="${escapeHtml(item.id)}" aria-label="Increase stock">+</button>
           </div>
         </td>
-        <td><span class="condition-pill">${escapeHtml(item.condition || "Good")}</span></td>
+        <td>${escapeHtml(item.location)}</td>
         <td class="col-actions">
           <div class="card-action-btns" style="justify-content: flex-end;">
             <button class="mini-btn" type="button" data-action="edit" data-id="${escapeHtml(item.id)}">Edit</button>
@@ -918,6 +965,10 @@
         })
         .join("");
 
+    // Render full catalog (20 items) on Home
+    el.homeCatalogCount.textContent = `${state.items.length} item${state.items.length === 1 ? "" : "s"}`;
+    el.homeCatalogGrid.innerHTML = state.items.map(renderCardHtml).join("");
+
     // Alerts preview (out of stock first, then low stock)
     const urgent = [...outItems, ...lowItems].slice(0, 4);
     if (!urgent.length) {
@@ -1005,6 +1056,7 @@
     el.drawerCategoryBadge.innerHTML = `${icon}<span>${escapeHtml(getCategoryLabel(item.category))}</span>`;
     el.drawerStatusBadge.className = `status-badge ${meta.badge}`;
     el.drawerStatusBadge.textContent = meta.label;
+    el.drawerPhotoWrap.innerHTML = window.GearoraPhotos ? window.GearoraPhotos.getPhotoHtml(item) : "";
     el.drawerItemName.textContent = item.name;
     el.drawerMeta.textContent = `${item.sku}${item.brand ? ` • ${item.brand}` : ""}`;
     el.drawerQty.textContent = item.qty;
@@ -1257,6 +1309,7 @@
     el.heroBrowseBtn.addEventListener("click", () => setPage("inventory", { category: "All", status: "all" }));
     el.heroAddBtn.addEventListener("click", openAddModal);
     el.viewAllCategoriesBtn.addEventListener("click", () => setPage("inventory", { category: "All", status: "all" }));
+    el.homeOpenInventoryBtn.addEventListener("click", () => setPage("inventory", { category: "All", status: "all" }));
     el.viewAlertsBtn.addEventListener("click", () => setPage("inventory", { category: "All", status: "low" }));
 
     el.homeStatTiles.forEach((tile) => {
@@ -1364,6 +1417,7 @@
 
     el.inventoryGrid.addEventListener("click", handleInventoryClick);
     el.inventoryTableBody.addEventListener("click", handleInventoryClick);
+    el.homeCatalogGrid.addEventListener("click", handleInventoryClick);
     el.homeAlertsGrid.addEventListener("click", handleInventoryClick);
 
     // Filter resets
