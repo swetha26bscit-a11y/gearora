@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gearora — Sports Equipment Stock Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top" aria-label="Gearora Home">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+              <rect width="40" height="40" rx="11" fill="url(#gearora-grad)" />
+              <path
+                d="M20 8.5l2.1 2.7 3.4-.5 1.1 3.2 3.1 1.3-.3 3.4 2.2 2.6-1.9 2.8.8 3.3-3 1.5-.9 3.3-3.4-.2L20 33.5l-2.2-2.6-3.4.2-.9-3.3-3-1.5.8-3.3-1.9-2.8 2.2-2.6-.3-3.4 3.1-1.3 1.1-3.2 3.4.5L20 8.5z"
+                stroke="#ffffff"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+                fill="rgba(8,17,32,0.22)"
+              />
+              <circle cx="20" cy="21" r="5.2" fill="#081120" stroke="#ffffff" stroke-width="1.8" />
+              <path d="M17.2 21h5.6M20 18.2v5.6" stroke="#FF8238" stroke-width="1.8" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="gearora-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF7A26" />
+                  <stop offset="1" stop-color="#E54D0B" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <span class="brand-name">Gear<span>ora</span></span>
+            <span class="brand-tagline">Sports Equipment Stock Checker</span>
+          </div>
+        </a>
+
+        <div class="search-wrap" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search equipment, SKU, brand, category, or rack..."
+            autocomplete="off"
+            aria-label="Search sports equipment"
+          />
+          <button id="clearSearchBtn" class="clear-search hidden" type="button" aria-label="Clear search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+          <kbd class="search-kbd" title="Press / to search">/</kbd>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="exportCsvBtn" class="btn btn-ghost" type="button" title="Export filtered stock to CSV">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4" />
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <span class="btn-label">Export</span>
+          </button>
+          <button id="openAddModalBtn" class="btn btn-primary" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Add Gear</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="main-content">
+      <!-- KPI Summary Strip -->
+      <section class="kpi-grid" aria-label="Inventory summary">
+        <button class="kpi-card" type="button" data-status-filter="all">
+          <div class="kpi-top">
+            <span class="kpi-label">Total Equipment</span>
+            <span class="kpi-icon kpi-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="7" height="7" rx="1.5" />
+                <rect x="14" y="4" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiTotalSkus">0</div>
+          <div class="kpi-sub">Active SKUs tracked</div>
+        </button>
+
+        <button class="kpi-card" type="button" data-status-filter="in">
+          <div class="kpi-top">
+            <span class="kpi-label">Units in Stock</span>
+            <span class="kpi-icon kpi-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiTotalUnits">0</div>
+          <div class="kpi-sub" id="kpiInStockSub">0 SKUs healthy</div>
+        </button>
+
+        <button class="kpi-card kpi-card-warning" type="button" data-status-filter="low">
+          <div class="kpi-top">
+            <span class="kpi-label">Low Stock Alerts</span>
+            <span class="kpi-icon kpi-orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+                <path d="M12 9v4M12 17h.01" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiLowStock">0</div>
+          <div class="kpi-sub">At or below reorder level</div>
+        </button>
+
+        <button class="kpi-card kpi-card-danger" type="button" data-status-filter="out">
+          <div class="kpi-top">
+            <span class="kpi-label">Out of Stock</span>
+            <span class="kpi-icon kpi-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m15 9-6 6M9 9l6 6" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiOutStock">0</div>
+          <div class="kpi-sub">Needs immediate restock</div>
+        </button>
+      </section>
+
+      <!-- Categories & Toolbar -->
+      <section class="controls-panel" aria-label="Filters and view controls">
+        <div class="category-row">
+          <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Equipment categories"></div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="status-pills" role="group" aria-label="Stock status filter">
+            <button class="status-pill active" type="button" data-status="all">All Status</button>
+            <button class="status-pill" type="button" data-status="in">In Stock</button>
+            <button class="status-pill" type="button" data-status="low">Low Stock</button>
+            <button class="status-pill" type="button" data-status="out">Out of Stock</button>
+          </div>
+
+          <div class="toolbar-right">
+            <span class="result-count" id="resultCount">0 items</span>
+
+            <label class="select-wrap" aria-label="Sort equipment">
+              <span class="select-prefix">Sort:</span>
+              <select id="sortSelect">
+                <option value="name-asc">Name (A–Z)</option>
+                <option value="qty-asc">Stock (Low → High)</option>
+                <option value="qty-desc">Stock (High → Low)</option>
+                <option value="updated-desc">Recently Updated</option>
+                <option value="category-asc">Category</option>
+              </select>
+            </label>
+
+            <div class="view-toggle" role="group" aria-label="Layout view">
+              <button id="gridViewBtn" class="view-btn active" type="button" title="Grid view" aria-pressed="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </button>
+              <button id="tableViewBtn" class="view-btn" type="button" title="Table view" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Filter Banner -->
+      <div id="activeFilterNote" class="active-filter-note hidden">
+        <span id="activeFilterText"></span>
+        <button id="resetFiltersBtn" class="link-btn" type="button">Reset all filters</button>
+      </div>
+
+      <!-- Inventory Grid / Table Container -->
+      <section aria-label="Equipment stock list">
+        <div id="inventoryGrid" class="inventory-grid"></div>
+
+        <div id="inventoryTableWrap" class="table-wrap hidden">
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th>Equipment</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Quantity</th>
+                <th>Condition</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5M8.5 11h5" />
+            </svg>
+          </div>
+          <h3>No matching sports gear found</h3>
+          <p>Try adjusting your search query, choosing another category, or clearing active stock filters.</p>
+          <button id="emptyResetBtn" class="btn btn-primary" type="button">Show All Equipment</button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <p><strong>Gearora</strong> — Real-time stock checking saved locally in your browser.</p>
+        <div class="footer-actions">
+          <button id="openHistoryBtn" class="link-btn" type="button">Activity Log</button>
+          <span class="dot-sep" aria-hidden="true">•</span>
+          <button id="resetDemoBtn" class="link-btn muted-link" type="button">Restore Demo Inventory</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Add / Edit Equipment Modal -->
+  <div id="itemModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="itemModalTitle">Add New Equipment</h2>
+          <p class="modal-subtitle">Track quantity, storage location, and reorder alert levels.</p>
+        </div>
+        <button id="closeItemModalBtn" class="icon-close" type="button" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="itemForm" class="modal-form" novalidate>
+        <input type="hidden" id="editItemId" />
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span>Equipment Name <em>*</em></span>
+            <input id="fieldName" type="text" placeholder="e.g. Match Football Size 5" required />
+          </label>
+
+          <label class="field">
+            <span>SKU Code <em>*</em></span>
+            <input id="fieldSku" type="text" placeholder="e.g. FB-PRO-05" required />
+          </label>
+
+          <label class="field">
+            <span>Brand</span>
+            <input id="fieldBrand" type="text" placeholder="e.g. Nike, Wilson, Yonex" />
+          </label>
+
+          <label class="field">
+            <span>Category <em>*</em></span>
+            <select id="fieldCategory" required></select>
+          </label>
+
+          <label class="field">
+            <span>Condition</span>
+            <select id="fieldCondition">
+              <option value="New">New</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+              <option value="Maintenance">Maintenance</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Current Quantity <em>*</em></span>
+            <input id="fieldQty" type="number" min="0" max="9999" value="10" required />
+          </label>
+
+          <label class="field">
+            <span>Low-Stock Alert At <em>*</em></span>
+            <input id="fieldMin" type="number" min="0" max="9999" value="5" required />
+          </label>
+
+          <label class="field">
+            <span>Max Capacity</span>
+            <input id="fieldMax" type="number" min="1" max="9999" value="30" />
+          </label>
+
+          <label class="field">
+            <span>Unit Price ($)</span>
+            <input id="fieldPrice" type="number" min="0" step="0.01" placeholder="0.00" />
+          </label>
+
+          <label class="field span-2">
+            <span>Storage Location <em>*</em></span>
+            <input id="fieldLocation" type="text" placeholder="e.g. Main Store • Rack A-2" required />
+          </label>
+
+          <label class="field span-2">
+            <span>Notes</span>
+            <textarea id="fieldNotes" rows="2" placeholder="Optional notes about sizing, batch, or inspection..."></textarea>
+          </label>
+        </div>
+
+        <p id="formError" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-footer">
+          <button id="deleteItemBtn" class="btn btn-danger hidden" type="button">Delete Item</button>
+          <div class="modal-footer-right">
+            <button id="cancelItemModalBtn" class="btn btn-ghost" type="button">Cancel</button>
+            <button id="saveItemBtn" class="btn btn-primary" type="submit">Save Equipment</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Item Detail & Quick Restock Drawer -->
+  <div id="detailDrawerBackdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawerItemName">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-badge-row">
+          <span id="drawerCategoryBadge" class="cat-badge"></span>
+          <span id="drawerStatusBadge" class="status-badge"></span>
+        </div>
+        <button id="closeDrawerBtn" class="icon-close" type="button" aria-label="Close details">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-title-block">
+          <h2 id="drawerItemName">Equipment Name</h2>
+          <p id="drawerMeta" class="drawer-meta"></p>
+        </div>
+
+        <div class="drawer-stock-box">
+          <div class="drawer-stock-row">
+            <div>
+              <span class="micro-label">Available Quantity</span>
+              <div class="drawer-qty" id="drawerQty">0</div>
+            </div>
+            <div class="drawer-capacity-info">
+              <span class="micro-label">Reorder Threshold</span>
+              <strong id="drawerMinLabel">0 units</strong>
+              <span class="micro-label" style="margin-top: 8px;">Max Capacity</span>
+              <strong id="drawerMaxLabel">0 units</strong>
+            </div>
+          </div>
+          <div class="stock-bar drawer-bar">
+            <div class="stock-bar-fill" id="drawerBarFill"></div>
+          </div>
+
+          <div class="quick-adjust-label">Quick Stock Adjustment</div>
+          <div class="quick-adjust-grid">
+            <button class="adj-pill adj-minus" type="button" data-adjust="-5">−5</button>
+            <button class="adj-pill adj-minus" type="button" data-adjust="-1">−1</button>
+            <button class="adj-pill adj-plus" type="button" data-adjust="1">+1</button>
+            <button class="adj-pill adj-plus" type="button" data-adjust="5">+5</button>
+            <button class="adj-pill adj-plus" type="button" data-adjust="10">+10</button>
+          </div>
+        </div>
+
+        <dl class="detail-specs">
+          <div>
+            <dt>SKU</dt>
+            <dd id="drawerSku">—</dd>
+          </div>
+          <div>
+            <dt>Brand</dt>
+            <dd id="drawerBrand">—</dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd id="drawerLocation">—</dd>
+          </div>
+          <div>
+            <dt>Condition</dt>
+            <dd id="drawerCondition">—</dd>
+          </div>
+          <div>
+            <dt>Unit Price</dt>
+            <dd id="drawerPrice">—</dd>
+          </div>
+          <div>
+            <dt>Last Updated</dt>
+            <dd id="drawerUpdated">—</dd>
+          </div>
+        </dl>
+
+        <div class="drawer-notes">
+          <h4>Notes</h4>
+          <p id="drawerNotes">No notes recorded.</p>
+        </div>
+
+        <div class="drawer-history">
+          <h4>Recent Activity</h4>
+          <ul id="drawerHistoryList" class="history-list"></ul>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="drawerEditBtn" class="btn btn-primary full-width" type="button">Edit Equipment Details</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Global Activity Log Drawer -->
+  <div id="historyDrawerBackdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="historyDrawerTitle">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 id="historyDrawerTitle" style="font-size: 1.15rem; margin: 0;">Stock Activity Log</h2>
+          <p class="modal-subtitle" style="margin: 2px 0 0;">Every stock adjustment and catalog change.</p>
+        </div>
+        <button id="closeHistoryDrawerBtn" class="icon-close" type="button" aria-label="Close activity log">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <ul id="globalHistoryList" class="history-list"></ul>
+      </div>
+      <div class="drawer-footer">
+        <button id="clearHistoryBtn" class="btn btn-ghost full-width" type="button">Clear Activity Log</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
